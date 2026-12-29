@@ -1,0 +1,37 @@
+<!-- The see-through widget. HitArea is filled only while the mouse is over the widget:
+     Windows ignores clicks on fully empty pixels, and any permanent fill would tint the screen. -->
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Floating Lyrics" WindowStyle="None" ResizeMode="NoResize" AllowsTransparency="True" Background="Transparent"
+        Topmost="True" ShowInTaskbar="False" ShowActivated="False">
+  <Grid x:Name="HitArea" Cursor="SizeAll">
+    <Border x:Name="Panel"/>
+    <!-- Letters are drawn as shapes because WPF text blocks can't have an outline. -->
+    <Canvas x:Name="TextLayer" ClipToBounds="True">
+      <Canvas x:Name="TextRows"><Canvas.RenderTransform><TranslateTransform/></Canvas.RenderTransform></Canvas>
+    </Canvas>
+    <Grid x:Name="HoverFrame" Visibility="Hidden">
+      <Grid.Resources>
+        <Style TargetType="Thumb">
+          <Setter Property="Template">
+            <Setter.Value>
+              <ControlTemplate TargetType="Thumb"><Border Background="Transparent"/></ControlTemplate>
+            </Setter.Value>
+          </Setter>
+        </Style>
+      </Grid.Resources>
+      <Border BorderBrush="#80000000" BorderThickness="1" IsHitTestVisible="False"/>
+      <Border BorderBrush="#B3FFFFFF" BorderThickness="1" Margin="1" IsHitTestVisible="False"/>
+      <Grid x:Name="Grips">
+        <Thumb Tag="Left" Width="8" HorizontalAlignment="Left" Cursor="SizeWE"/>
+        <Thumb Tag="Right" Width="8" HorizontalAlignment="Right" Cursor="SizeWE"/>
+        <Thumb Tag="Top" Height="8" VerticalAlignment="Top" Cursor="SizeNS"/>
+        <Thumb Tag="Bottom" Height="8" VerticalAlignment="Bottom" Cursor="SizeNS"/>
+        <Thumb Tag="TopLeft" Width="16" Height="16" HorizontalAlignment="Left" VerticalAlignment="Top" Cursor="SizeNWSE"/>
+        <Thumb Tag="TopRight" Width="16" Height="16" HorizontalAlignment="Right" VerticalAlignment="Top" Cursor="SizeNESW"/>
+        <Thumb Tag="BottomLeft" Width="16" Height="16" HorizontalAlignment="Left" VerticalAlignment="Bottom" Cursor="SizeNESW"/>
+        <Thumb Tag="BottomRight" Width="16" Height="16" HorizontalAlignment="Right" VerticalAlignment="Bottom" Cursor="SizeNWSE"/>
+      </Grid>
+    </Grid>
+  </Grid>
+</Window>

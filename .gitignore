@@ -1,0 +1,10 @@
+# Your own window position and look, written by the Windows widget
+settings.json
+
+# Built by mac/build.sh
+*.app/
+
+# System files
+.DS_Store
+Thumbs.db
+desktop.ini
