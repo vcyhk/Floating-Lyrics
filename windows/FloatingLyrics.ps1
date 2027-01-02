@@ -952,6 +952,10 @@ function Restore-Settings {
 }
 
 function Initialize-App {
+    # Gives the widget its own taskbar button and icon instead of PowerShell's. Must come before any window.
+    Add-Type -Namespace FloatingLyrics -Name Shell -MemberDefinition '[DllImport("shell32.dll", CharSet = CharSet.Unicode)] public static extern int SetCurrentProcessExplicitAppUserModelID(string id);'
+    $null = [FloatingLyrics.Shell]::SetCurrentProcessExplicitAppUserModelID('FloatingLyrics')
+
     $script:state = @{
         Track = $null; Lines = @(); Texts = @(); Status = ''; Playing = $false
         Position = 0.0; PositionAt = [DateTime]::UtcNow; Duration = 0.0
